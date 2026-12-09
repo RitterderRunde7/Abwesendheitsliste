@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Abwesendheitsliste · Demo</title>
+<meta name="apple-mobile-web-app-title" content="Abwesendheitsliste">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png">
 <style>
 :root{--ink:#172e2b;--muted:#4e6561;--bg:#edf3f0;--paper:#fff;--line:#d5e0dc;--green:#145b4c;--soft:#dfefe8;--blue:#245ba6;--alert:#a33333;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #006ece;outline-offset:2px}h1,h2,h3,p{margin:0}main{max-width:1260px;margin:auto;padding:20px clamp(13px,3vw,34px) 36px}.hero{background:#153f35;color:#fff;border-radius:22px;padding:clamp(18px,4vw,36px);display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#bce5d2}.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.13;margin:6px 0}.hero p:last-child{color:#d8ece3}.hero b{font-size:.8rem;border:1px solid #85b3a5;padding:6px 10px;border-radius:20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:clamp(12px,2vw,20px)}
@@ -17,25 +20,30 @@ button,input,select{border:1px solid var(--line);background:#fff;border-radius:8
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:12px;padding:12px}.card h3{font-size:1.06rem}.card head{display:block}.card .meta{gap:7px;margin:9px 0}.pill{background:#edf4f0;border-radius:7px;padding:4px 7px;font-size:.82rem}.chips{display:flex;gap:5px;flex-wrap:wrap;max-height:135px;overflow:auto}.chips button{font-size:.82rem;min-height:36px;padding:4px 7px}.card .mini{margin-top:9px;font-size:.81rem;min-height:36px}.card .hint{color:#735124;font-size:.8rem;margin-top:4px}
 dialog{border:1px solid var(--line);padding:18px;border-radius:15px;width:min(95vw,440px);max-height:92vh;color:var(--ink);background:white}dialog::backdrop{background:#172d2a90}dialog form{display:grid;gap:11px}dialog input,dialog select{width:100%;min-width:0}dialog h2{line-height:1.25}dialog .actions{justify-content:flex-end}dialog .dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}#status{min-height:1.4em;font-size:.85rem;color:var(--muted);margin:7px 0 0}#title{font-size:1.18rem}footer{margin-top:13px;font-size:.78rem;color:var(--muted)}footer a{color:var(--blue)}[hidden]{display:none!important}
 @media(max-width:500px){.hero b{align-self:start}.toolbar,.toggle,.nav{width:100%}.toggle button,.nav select{flex:1}.card .chips button{min-height:42px}main{padding-top:10px}}
+
+.nav select{min-width:120px}.nav #year{min-width:82px}.nav #extend{font-size:.84rem}.school-control{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:3px 8px;color:var(--ink);font-size:.89rem}.school-control input{width:18px;height:18px;min-height:0;accent-color:var(--green)}
+#filtersPanel{scroll-margin-top:12px}.month-sheet{scroll-margin-top:15px;margin-top:24px}.month-sheet:first-child{margin-top:0}.month-sheet h3{font-size:1.04rem;background:#dcece3;border:1px solid #bacfc4;border-bottom:0;border-radius:8px 8px 0 0;padding:6px 9px}.claims-sheet h3{background:#e2ece9}.sheet-scroll{max-height:none;overflow-x:auto;border-radius:0 0 8px 8px;overscroll-behavior-x:contain}.sheet-scroll table{font-variant-numeric:tabular-nums;width:max-content;min-width:100%;font-size:.79rem}.sheet-scroll :is(th,td){min-width:27px;padding:0 2px}.sheet-scroll thead th{padding:3px 2px}.sheet-scroll :is(th,td):first-child{min-width:123px;max-width:146px;padding-inline:5px}.sheet-scroll tbody th{font-weight:550}.sheet-scroll tr:nth-child(even) th:first-child{background:#f6faf8}.sheet-scroll .balance{min-width:60px;padding-inline:5px}.sheet-scroll td.closed{background:#e9edeb}.sheet-scroll .sheet-cell{width:100%;min-height:28px;height:28px;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;user-select:none;touch-action:pan-x pan-y}.sheet-scroll .sheet-cell:empty::after{content:none}.sheet-scroll .sheet-cell:hover{box-shadow:inset 0 0 0 1px #81b3a0}.sheet-scroll .sheet-cell.selected{background:#d0f0e2;box-shadow:inset 0 0 0 1px #6aa68f}.sheet-scroll .sheet-cell:focus{outline:2px solid #186852;outline-offset:-2px;box-shadow:none}.sheet-scroll .sheet-cell[aria-disabled=true]{cursor:default}.sheet-scroll .sheet-cell[data-code]:not([data-code=""]){font-weight:750;color:#164e3e}.sheet-scroll .sheet-cell[data-code="T"]{color:#254994}.sheet-scroll .sheet-cell[data-code="D"]{color:#54347b}.sheet-scroll .sheet-cell[data-code="0"]{color:#664411}.sheet-scroll .sheet-cell.selected[data-code]:not([data-code=""]){background:#d0f0e2}.sheet-scroll .credit-link{background:none;border:0;min-height:26px;padding:0;text-align:left;font-size:inherit}.sheet-scroll .credit-link:hover{text-decoration:underline}
+.year-links{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 16px}.year-links button{font-size:.77rem;min-height:33px;padding:3px 8px}.back-links{margin:8px 0 0;font-size:.81rem}.back-links a{color:var(--green)}
+@media(max-width:500px){.sheet-scroll .sheet-cell{min-height:36px;height:36px}.sheet-scroll :is(th,td){min-width:35px}.nav{justify-content:flex-start}.nav select{flex:0 1 auto}.year-links button{min-height:38px}}
 </style>
 </head>
 <body><main>
-<header class="hero"><div><p class="eyebrow">Planung · 2026</p><h1>Abwesendheitsliste</h1><p>Januar bis Dezember 2026 mit Vorschau auf Januar 2027</p></div><b>Demo · 21 fiktive Personen</b></header>
-<section class="panel" aria-label="Ansicht wechseln">
+<header class="hero"><div><p class="eyebrow" id="yearBadge">Planung · 2026</p><h1>Abwesendheitsliste</h1><p id="heroSummary">Jahresübersicht mit Vorschau auf den nächsten Januar</p></div><b>Demo · 21 fiktive Personen</b></header>
+<section class="panel" id="filtersPanel" aria-label="Ansicht wechseln">
 <div class="toolbar">
-<div class="toggle" aria-label="Darstellung"><button type="button" id="classic" aria-pressed="true">Tabelle</button><button type="button" id="modern" aria-pressed="false">Mobilansicht</button></div>
-<div class="nav" aria-label="Monatsauswahl"><button type="button" id="prev" aria-label="Vorheriger Monat">‹</button><select id="month" aria-label="Monat"></select><button type="button" id="next" aria-label="Nächster Monat">›</button></div>
+<div class="toggle" aria-label="Darstellung"><button type="button" id="classic" aria-pressed="true">Jahresliste</button><button type="button" id="modern" aria-pressed="false">Mobilansicht</button></div>
+<div class="nav" aria-label="Jahres- und Monatsauswahl"><select id="year" aria-label="Jahr"></select><button type="button" id="extend">Nächstes Jahr planen</button><button type="button" id="prev" aria-label="Vorheriger Monat">‹</button><select id="month" aria-label="Monat"></select><button type="button" id="next" aria-label="Nächster Monat">›</button></div>
 </div>
-<div class="filters"><label><span>Person suchen</span><input id="query" type="search" placeholder="Name eingeben" autocomplete="off"></label><button class="primary" type="button" id="new" style="align-self:end">+ Eintrag</button><button type="button" id="credits" style="align-self:end">Jahresansprüche</button></div>
-<p class="banner">Die Demo speichert Änderungen nur in diesem Browser. Keine echten Personal- oder Abwesenheitsdaten eingeben.</p>
+<div class="filters"><label><span>Person suchen</span><input id="query" type="search" placeholder="Name eingeben" autocomplete="off"></label><button class="primary" type="button" id="new" style="align-self:end">+ Eintrag</button><button type="button" id="credits" style="align-self:end">Jahresansprüche</button><label class="school-control" style="flex:none;align-self:end"><input id="showSchool" type="checkbox">Schulferien anzeigen</label></div>
+<p id="schoolStatus" class="muted note" hidden></p><p class="banner">Die Demo speichert Änderungen nur in diesem Browser. Keine echten Personal- oder Abwesenheitsdaten eingeben.</p>
 <p id="status" role="status"></p>
 </section>
 <section class="panel" aria-label="Legende"><details id="legend"><summary>Legende und Regeln</summary><div id="codes" class="legend"></div>
-<p class="muted note">Grau: Wochenende oder gesetzlicher Feiertag, nicht buchbar. Blau in der Datumszeile: Schulferien. Urlaub am 24. und 31.12. kostet an Werktagen ½ Tag. T-Zug hat ein eigenes Konto; die übrigen Kürzel belasten keines der beiden Konten.</p>
+<p class="muted note">Grau: Wochenende oder gesetzlicher Feiertag, nicht buchbar. Schulferien sind auf Wunsch blau markiert, aber ganz normal buchbar. Urlaub am 24. und 31.12. kostet an Werktagen ½ Tag. T-Zug hat ein eigenes Konto; die übrigen Kürzel belasten keines der beiden Konten.</p>
 <p class="muted note">Stimmt eure Urlaubsplanung mit eurer Stellvertretung ab. Die Januar-Vorschau rechnet nur mit dem Urlaubsübertrag aus Dezember, nicht mit einem neuen Jahresanspruch.</p>
 </details></section>
-<section class="panel" aria-labelledby="title"><h2 id="title"></h2><p id="subtitle" class="muted gridTip"></p><div id="content"></div></section>
-<footer>Kalender Niedersachsen: <a href="https://www.mi.niedersachsen.de/themen/allgemeine_angelegenheiten_inneren/feiertagsrecht/feiertagsrecht-60368.html">Feiertage</a> · <a href="https://www.mk.niedersachsen.de/service/ferientermine/schulferien-6491.html">Schulferien</a></footer>
+<section class="panel" aria-labelledby="title"><h2 id="title"></h2><p id="subtitle" class="muted gridTip"></p><nav class="year-links" id="yearLinks" aria-label="Zu einem Monat springen"></nav><div id="content"></div></section>
+<footer>Kalender Niedersachsen: <a href="https://www.mi.niedersachsen.de/themen/allgemeine_angelegenheiten_inneren/feiertagsrecht/feiertagsrecht-60368.html">Feiertage</a> · <a href="https://www.mk.niedersachsen.de/download/98088">Amtliche Schulferientermine</a> · Feiertage bis 2056 nach heutigem Stand</footer>
 </main>
 <dialog id="entry"><form id="entryForm">
 <h2 id="entryTitle">Abwesenheit bearbeiten</h2>
@@ -46,11 +54,11 @@ dialog{border:1px solid var(--line);padding:18px;border-radius:15px;width:min(95
 <div class="actions"><button type="button" id="cancelEntry">Abbrechen</button><button id="saveEntry" type="submit" class="primary">Übernehmen</button></div>
 </form></dialog>
 <dialog id="settings"><form id="settingsForm">
-<h2>Jahresansprüche 2026</h2>
+<h2 id="creditTitle">Jahresansprüche 2026</h2>
 <label><span>Person</span><select id="creditPerson"></select></label>
-<label><span>Urlaubsanspruch 2026 (Tage)</span><input id="annual" type="number" step=".5" min="0" max="60" required></label>
-<label><span>Resturlaub aus 2025 (Tage)</span><input id="carry" type="number" step=".5" min="0" max="60" required></label>
-<label><span>Genehmigter T-Zug 2026 (Tage)</span><input id="tz" type="number" step="1" min="0" max="8" required></label>
+<label><span>Urlaubsanspruch (Tage)</span><input id="annual" type="number" step=".5" min="0" max="60" required></label>
+<label><span>Resturlaub aus dem Vorjahr (Tage)</span><input id="carry" type="number" step=".5" min="0" max="180" required></label><p class="muted" id="carryAuto" hidden>Der Übertrag wird aus dem Vorjahr berechnet. Zum Überschreiben einen Wert eintragen; leer bedeutet automatisch.</p>
+<label><span>Genehmigter T-Zug (Tage)</span><input id="tz" type="number" step="1" min="0" max="8" required></label>
 <label><span>Stellvertretung</span><select id="proxy"></select></label>
 <div class="actions"><button type="button" id="cancelSettings">Abbrechen</button><button type="submit" class="primary">Speichern</button></div>
 </form></dialog>
@@ -62,26 +70,62 @@ const codeOrder=['1','half','0','S','T','B','D','E','W','K','x'];
 const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const wd=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const fmt=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
-const holidays={'2026-01-01':'Neujahr','2026-04-03':'Karfreitag','2026-04-06':'Ostermontag','2026-05-01':'Tag der Arbeit','2026-05-14':'Christi Himmelfahrt','2026-05-25':'Pfingstmontag','2026-10-03':'Tag der Deutschen Einheit','2026-10-31':'Reformationstag','2026-12-25':'1. Weihnachtstag','2026-12-26':'2. Weihnachtstag','2027-01-01':'Neujahr'};
-const vacations=[['2026-01-01','2026-01-05'],['2026-02-02','2026-02-03'],['2026-03-23','2026-04-07'],['2026-05-15','2026-05-15'],['2026-05-26','2026-05-26'],['2026-07-02','2026-08-12'],['2026-10-12','2026-10-24'],['2026-12-23','2027-01-09']];
 const displayCode=c=>c==='half'?'0,5':c;
-const minDate='2026-01-01',maxDate='2027-01-31';
+const FIRST=2026,LAST=2056;
+const minDate=FIRST+'-01-01',maxDate=LAST+'-12-31';
 const dayISO=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
+function shiftDate(key,n){
+ const d=new Date(key+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);
+}
+// Landesweit beschlossene Schulferien und schulfreie Brückentage, Niedersachsen.
+const schoolUntil='2030-08-21';
+const vacations=[
+ ['2026-01-01','2026-01-05'],['2026-02-02','2026-02-03'],['2026-03-23','2026-04-07'],['2026-05-15','2026-05-15'],['2026-05-26','2026-05-26'],['2026-07-02','2026-08-12'],['2026-10-12','2026-10-24'],['2026-12-23','2027-01-09'],
+ ['2027-02-01','2027-02-02'],['2027-03-22','2027-04-03'],['2027-05-07','2027-05-07'],['2027-05-18','2027-05-18'],['2027-07-08','2027-08-18'],['2027-10-16','2027-10-30'],['2027-12-23','2028-01-08'],
+ ['2028-01-31','2028-02-01'],['2028-04-10','2028-04-22'],['2028-05-26','2028-05-26'],['2028-06-06','2028-06-06'],['2028-07-20','2028-08-30'],['2028-10-02','2028-10-02'],['2028-10-23','2028-11-04'],['2028-12-27','2029-01-06'],
+ ['2029-02-01','2029-02-02'],['2029-03-19','2029-04-03'],['2029-04-30','2029-04-30'],['2029-05-11','2029-05-11'],['2029-05-22','2029-05-22'],['2029-07-19','2029-08-29'],['2029-10-04','2029-10-05'],['2029-10-22','2029-11-02'],['2029-12-21','2030-01-05'],
+ ['2030-01-31','2030-02-01'],['2030-04-08','2030-04-23'],['2030-05-31','2030-05-31'],['2030-06-11','2030-06-11'],['2030-07-11','2030-08-21']
+];
+function easter(y){
+ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+ const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),v=h+l-7*m+114;
+ return dayISO(y,Math.floor(v/31),v%31+1);
+}
+const holidayCache=new Map();
+function holidayMap(y){
+ if(!holidayCache.has(y)){
+  const result={};
+  for(const [suffix,label] of [['01-01','Neujahr'],['05-01','Tag der Arbeit'],['10-03','Tag der Deutschen Einheit'],['10-31','Reformationstag'],['12-25','1. Weihnachtstag'],['12-26','2. Weihnachtstag']])result[y+'-'+suffix]=label;
+  for(const [offset,label] of [[-2,'Karfreitag'],[1,'Ostermontag'],[39,'Christi Himmelfahrt'],[50,'Pfingstmontag']])result[shiftDate(easter(y),offset)]=label;
+  holidayCache.set(y,result);
+ }
+ return holidayCache.get(y);
+}
 function daysBetween(from,to){
- if(!from||!to||from>to||from<minDate||to>maxDate)return [];
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to||from<minDate||to>maxDate)return [];
+ const first=new Date(from+'T00:00:00Z'),last=new Date(to+'T00:00:00Z');
+ if(!Number.isFinite(+first)||!Number.isFinite(+last)||first.toISOString().slice(0,10)!==from||last.toISOString().slice(0,10)!==to)return [];
  const result=[];
- for(let d=new Date(from+'T00:00:00Z');d.toISOString().slice(0,10)<=to;d.setUTCDate(d.getUTCDate()+1))result.push(d.toISOString().slice(0,10));
+ for(let d=first;d<=last;d.setUTCDate(d.getUTCDate()+1))result.push(d.toISOString().slice(0,10));
  return result;
 }
-const allDays=daysBetween(minDate,maxDate);
-const calendar=allDays.map(key=>{
- const day=new Date(key+'T00:00:00Z').getUTCDay(),holiday=holidays[key]||'',isHalf=key==='2026-12-24'||key==='2026-12-31';
- const short=wd[day]+', '+key.slice(8,10)+'.'+key.slice(5,7)+'.';
- return {key,day,holiday,isHalf,closed:day===0||day===6||!!holiday,fer:vacations.some(([a,b])=>key>=a&&key<=b),short};
-});
-const dateInfo=new Map(calendar.map(d=>[d.key,d]));
-const periods=Array.from({length:13},(_,i)=>({label:i<12?months[i]+' 2026':'Januar 2027 · Vorschau',
- days:calendar.filter(d=>d.key.slice(0,7)===dayISO(2026,i+1,1).slice(0,7))}));
+const dayCache=new Map(),periodCache=new Map();
+function dateInfo(key){
+ if(!dayCache.has(key)){
+  const day=new Date(key+'T00:00:00Z').getUTCDay(),holiday=holidayMap(+key.slice(0,4))[key]||'',isHalf=key.slice(5)==='12-24'||key.slice(5)==='12-31';
+  dayCache.set(key,{key,day,holiday,isHalf,closed:day===0||day===6||!!holiday,fer:vacations.some(([a,b])=>key>=a&&key<=b),short:wd[day]+', '+key.slice(8,10)+'.'+key.slice(5,7)+'.'});
+ }
+ return dayCache.get(key);
+}
+function getPeriods(y){
+ if(!periodCache.has(y))periodCache.set(y,Array.from({length:y<LAST?13:12},(_,i)=>{
+  const yy=i===12?y+1:y,mm=i===12?1:i+1;
+  return {label:months[mm-1]+' '+yy+(i===12?' · Vorschau':''),days:daysBetween(dayISO(yy,mm,1),dayISO(yy,mm+1,0)).map(dateInfo)};
+ }));
+ return periodCache.get(y);
+}
+
+const initialPeriods=getPeriods(FIRST);
 function newDemo(){
  const p=names.map((_,i)=>({annual:i%9===8?28:30,carry:i===0?1:i%5===1?2:0,tz:i%7===6?0:i%5===4?6:8,proxy:i<20?(i^1):null}));
  const entries=names.map(()=>({}));
@@ -95,20 +139,22 @@ function newDemo(){
  };
  Object.entries(examples).forEach(([i,days])=>Object.assign(entries[i],days));
  for(let i=9;i<names.length;i++){
-  const usable=periods[(i*5)%12].days.filter(d=>!d.closed&&!d.isHalf);
+  const usable=initialPeriods[(i*5)%12].days.filter(d=>!d.closed&&!d.isHalf);
   entries[i][usable[(i*3)%usable.length].key]=i%3===0?'D':'1';
  }
- return {p,entries};
+ return {p,entries,years:{}};
 }
 const storageKey='absence-demo-2026-v1';
 function loadDemo(){
  try{
   const v=JSON.parse(localStorage.getItem(storageKey));
-  if(v?.p?.length===21&&v?.entries?.length===21&&v.p.every(x=>Number.isFinite(x.annual)&&Number.isFinite(x.carry)&&Number.isFinite(x.tz))&&v.entries.every(e=>e&&typeof e==='object'))return v;
+  if(v?.p?.length===21&&v?.entries?.length===21&&v.p.every(x=>Number.isFinite(x.annual)&&Number.isFinite(x.carry)&&Number.isFinite(x.tz))&&v.entries.every(e=>e&&typeof e==='object'))return {...v,years:v.years&&typeof v.years==='object'?v.years:{}};
  }catch{}
  return newDemo();
 }
-let data=loadDemo(),period=0,mode='classic';
+let data=loadDemo(),year=FIRST,periods=getPeriods(FIRST),period=0,mode='classic',showSchool=false;
+try{showSchool=localStorage.getItem('absence-school')==='1';}catch{}
+const profile=(y,s=data)=>y===FIRST?s.p:s.years[y];
 const $=id=>document.getElementById(id);
 function el(tag,txt='',cls=''){
  const e=document.createElement(tag);if(txt!=='')e.textContent=txt;if(cls)e.className=cls;return e;
@@ -120,21 +166,31 @@ function save(message){
  catch{status(message+' Nur für diese Sitzung gespeichert.');}
 }
 function normalize(d,c){return c==='1'&&d.isHalf?'half':c;}
-function counts(i,index,state=data){
- let u=state.p[i].annual+state.p[i].carry,t=state.p[i].tz,opening=u,openingT=t,used=0,usedT=0;
- for(let j=0;j<=index;j++){
-  opening=u;openingT=t;used=0;usedT=0;
-  for(const d of periods[j].days){
-   if(d.closed)continue;
-   const code=normalize(d,state.entries[i][d.key]);
-   if(code==='1')used+=1;
-   if(code==='half')used+=.5;
-   if(code==='T')usedT+=1;
+function annualBalances(i,y=year,state=data){
+ let u=0,t=0,result=[];
+ for(let yy=FIRST;yy<=y;yy++){
+  const p=profile(yy,state)?.[i]??{annual:0,carry:null,tz:0};
+  u=p.annual+(p.carry??Math.max(0,u));t=p.tz;
+  for(const [j,m] of getPeriods(yy).entries()){
+   if(j===12&&yy!==y)break;
+   const opening=u,openingT=t;let used=0,usedT=0;
+   for(const d of m.days){
+    if(d.closed)continue;
+    const c=normalize(d,state.entries[i][d.key]);
+    if(c==='1')used++;
+    if(c==='half')used+=.5;
+    if(c==='T')usedT++;
+   }
+   u-=used;if(j<12)t-=usedT;
+   if(yy===y)result.push({opening,openingT,u,t:j<12?t:null,used,usedT});
   }
-  u-=used;
-  if(j<12)t-=usedT;
  }
- return {opening,openingT,u,t:index<12?t:null,used,usedT};
+ return result;
+}
+const counts=(i,index,state=data)=>annualBalances(i,year,state)[index];
+function allowed(i,d,code){
+ const p=profile(+d.key.slice(0,4))?.[i];
+ return code!=='T'||!p||p.tz>0;
 }
 function visible(){const q=$('query').value.trim().toLocaleLowerCase('de');return names.map((name,i)=>({name,i})).filter(({name})=>name.toLocaleLowerCase('de').includes(q));}
 function badge(c){return el('b',displayCode(c),'token c'+c);}
@@ -146,64 +202,271 @@ function dayButton(d,i,compact=false){
  const b=makeButton(compact?d.key.slice(8)+'.':'',label,()=>openEntry(i,d.key));
  if(c&&!d.closed){if(compact)b.append(' ');b.append(badge(c));}
  b.disabled=d.closed;if(d.closed)b.classList.add('locked');
- b.title=label+(d.fer?' · Schulferien':'');
+ b.title=label+(showSchool&&d.fer?' · Schulferien':'');if(showSchool&&d.fer)b.classList.add('fer');
  return b;
 }
-function classicView(list){
- const outer=el('div','','scroll'),tab=el('table'),head=el('thead'),row=el('tr'),body=el('tbody');
- outer.tabIndex=0;outer.setAttribute('aria-label','Kalendertabelle, seitlich wischbar');
- const th=(txt,cls='')=>{const h=el('th',txt,cls);h.scope='col';row.append(h);return h;};
- th('Person');th('Übertrag');if(period<12)th('T-Zug Start');
- for(const d of periods[period].days){
-  const n=th(d.key.slice(8),(d.closed?'closed ':'')+(d.fer?'fer ':'')+(d.isHalf?'halfKey':''));
-  n.append(el('small',wd[d.day]+(d.isHalf?' ½':'')));n.title=d.holiday|| (d.fer?'Schulferien':d.short);
+const grids=new Map();
+let selection=null,marked=[],dragging=false,gridPointer='';
+function coords(button){return {m:+button.dataset.m,r:+button.dataset.r,c:+button.dataset.c};}
+function cellAt(p){return grids.get(p.m)?.rows[p.r]?.cells[p.c]||null;}
+function same(a,b){return a&&b&&a.m===b.m&&a.r===b.r&&a.c===b.c;}
+function clearSelection(){for(const b of marked)b.classList.remove('selected');marked=[];selection=null;}
+function selectCells(a,b=a,focus=false){
+ clearSelection();selection={a,b};
+ const g=grids.get(a.m);
+ for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++){
+  const cell=g.rows[r]?.cells[c];if(cell){cell.classList.add('selected');marked.push(cell);}
  }
- th('Resturlaub');if(period<12)th('T-Zug Rest');
- head.append(row);tab.append(head,body);outer.append(tab);
- for(const {name,i} of list){
-  const s=counts(i,period),r=el('tr'),nm=el('th',name);nm.scope='row';r.append(nm);
-  const number=n=>r.append(el('td',fmt.format(n),'num'+(n<0?' invalid':'')));
-  number(s.opening);if(period<12)number(s.openingT);
-  for(const d of periods[period].days){const cell=el('td','',d.closed?'closed':'');cell.append(dayButton(d,i));r.append(cell);}
-  number(s.u);if(s.t!==null)number(s.t);body.append(r);
- }
- return outer;
+ if(focus)cellAt(b)?.focus();
 }
+function updateCell(b,i,d){
+ const v=d.closed?'':normalize(d,data.entries[i][d.key]);
+ b.textContent=v?displayCode(v):'';
+ b.dataset.code=v||'';
+ const label=names[i]+', '+d.short+' '+d.key.slice(0,4)+': '+(d.holiday||(d.closed?'Wochenende':v?codes[v]:'kein Eintrag'));
+ b.setAttribute('aria-label',label);
+ b.title=label+(showSchool&&d.fer?' · Schulferien':'');
+}
+function classicView(list){
+ const yearList=el('div','','annual-grid');
+ if(!list.length){yearList.append(el('p','Keine Person gefunden.','muted'));return yearList;}
+ yearList.append(claimOverview(list));
+ const summaries=new Map(list.map(({i})=>[i,annualBalances(i)]));
+ for(const [m,p] of periods.entries()){
+  const block=el('section','','month-sheet');block.id='month-'+m;
+  block.append(el('h3',p.label));
+  const outer=el('div','','scroll sheet-scroll'),tab=el('table'),head=el('thead'),row=el('tr'),body=el('tbody');
+  outer.setAttribute('aria-label',p.label+', Kalendertabelle, seitlich wischbar');
+  const g={rows:[],days:p.days};grids.set(m,g);
+  const th=(txt,cls='')=>{const h=el('th',txt,cls);h.scope='col';row.append(h);return h;};
+  th('Person');th('Übertrag','balance');
+  for(const d of p.days){
+   const n=th(d.key.slice(8),(d.closed?'closed ':'')+(showSchool&&d.fer?'fer ':'')+(d.isHalf?'halfKey':''));
+   n.append(el('small',wd[d.day]+(d.isHalf&&!d.closed?' ½':'')));n.title=d.holiday||(showSchool&&d.fer?'Schulferien':d.short);
+  }
+  th('Resturlaub','balance');if(m<12)th('T-Zug Rest','balance');
+  head.append(row);tab.append(head,body);outer.append(tab);block.append(outer);yearList.append(block);
+  for(const [r,{name,i}] of list.entries()){
+   const tr=el('tr'),nm=el('th',name),cells=[];nm.scope='row';tr.append(nm);
+   const num=()=>{const td=el('td','','num balance');tr.append(td);return td;};
+   const opening=num();
+   for(const [c,d] of p.days.entries()){
+    const td=el('td','',d.closed?'closed':'');
+    const b=el('button','','sheet-cell');b.type='button';b.tabIndex=(r===0&&c===0)?0:-1;
+    b.dataset.m=m;b.dataset.r=r;b.dataset.c=c;
+    if(d.closed)b.setAttribute('aria-disabled','true');
+    updateCell(b,i,d);td.append(b);tr.append(td);cells.push(b);
+   }
+   const rest=num(),tz=m<12?num():null;
+   const record={i,opening,rest,tz,cells};
+   g.rows.push(record);setBalance(record,summaries.get(i)[m]);body.append(tr);
+  }
+ }
+ return yearList;
+}
+function claimOverview(list){
+ const block=el('section','','month-sheet claims-sheet'),shell=el('div','','scroll sheet-scroll'),table=el('table');
+ block.id='claims-sheet';block.append(el('h3','Jahresansprüche '+year),shell);shell.append(table);
+ const head=el('thead'),tr=el('tr'),body=el('tbody');
+ for(const name of ['Person','Urlaubsanspruch','Rest aus '+(year-1),'Gesamt','T-Zug Anspruch']){const th=el('th',name);th.scope='col';tr.append(th);}
+ head.append(tr);table.append(head,body);
+ for(const {i,name} of list){
+  const row=el('tr'),n=el('th');n.scope='row';
+  const edit=makeButton(name,'Jahresansprüche bearbeiten: '+name,()=>openCredits(i));edit.classList.add('credit-link');
+  n.append(edit);row.append(n);
+  const p=profile(year)[i],carry=annualBalances(i)[0].opening-p.annual;
+  for(const v of [p.annual,carry,p.annual+carry,p.tz])row.append(el('td',fmt.format(v),'num'));
+  body.append(row);
+ }
+ return block;
+}
+function setBalance(record,s){
+ for(const [node,val] of [[record.opening,s.opening],[record.rest,s.u],[record.tz,s.t]])if(node){node.textContent=fmt.format(val);node.classList.toggle('invalid',val<0);}
+}
+function redrawChanges(touched){
+ for(const i of touched){
+  const summary=annualBalances(i);
+  for(const [m,g] of grids){
+   const row=g.rows.find(r=>r.i===i);if(!row)continue;setBalance(row,summary[m]);
+   for(const [c,b] of row.cells.entries())updateCell(b,i,g.days[c]);
+  }
+ }
+}
+function refreshClaimsTotals(){
+ const existing=$('claims-sheet');if(existing)existing.replaceWith(claimOverview(visible()));
+}
+function gridChange(changes,kind){
+ const touched=new Set();let applied=0,skipped=0;
+ for(const {pos,code} of changes){
+  const g=grids.get(pos.m),row=g?.rows[pos.r],d=g?.days[pos.c];
+  if(!row||!d||d.closed||code===undefined||!allowed(row.i,d,code)){skipped++;continue;}
+  if(code==='')delete data.entries[row.i][d.key];
+  else data.entries[row.i][d.key]=code;
+  applied++;touched.add(row.i);
+ }
+ if(applied){redrawChanges(touched);save(applied+(applied===1?' Zelle ':' Zellen ')+kind+(skipped?' · '+skipped+' übersprungen.':'.'));}
+ else status(skipped?'Keine Zelle geändert. Gesperrte Tage und ungültige Werte bleiben unverändert.':'Keine Zelle geändert.');
+}
+function gridCode(text,d){
+ const s=text.trim().toUpperCase();
+ if(!s)return '';
+ if(s==='0,5'||s==='0.5')return d?.isHalf?'1':undefined;
+ if(s==='X')return 'x';
+ return s!=='half'&&Object.hasOwn(codes,s)?s:undefined;
+}
+function clipboardGrid(p,text){
+ const lines=text.replace(/\r\n?/g,'\n').split('\n');if(lines.at(-1)===''&&lines.length>1)lines.pop();
+ if(lines.length===1&&!lines[0].includes('\t')&&selection&&selection.a.m===p.m&&marked.length>1){
+  return marked.map(b=>{const pos=coords(b);return {pos,code:gridCode(lines[0],grids.get(pos.m).days[pos.c])};});
+ }
+ const g=grids.get(p.m),changes=[];
+ for(const [r,line] of lines.slice(0,22).entries())for(const [c,value] of line.split('\t').slice(0,31).entries()){
+  const pos={m:p.m,r:p.r+r,c:p.c+c};
+  changes.push({pos,code:gridCode(value,g.days[pos.c])});
+ }
+ return changes;
+}
+function copyGrid(){
+ const {a,b}=selection,g=grids.get(a.m),lines=[];
+ for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++){
+  const line=[];
+  for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++){
+   const d=g.days[c],val=d.closed?'':normalize(d,data.entries[g.rows[r].i][d.key]);line.push(val?displayCode(val):'');
+  }
+  lines.push(line.join('\t'));
+ }
+ return lines.join('\n');
+}
+function handleGridKey(e,p){
+ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ const g=grids.get(p.m),maxRow=g.rows.length-1,maxCol=g.days.length-1,k=e.key;
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Tab','Enter','Home','End'].includes(k)){
+  if(k==='Tab'&&(e.shiftKey&&p.c===0||!e.shiftKey&&p.c===maxCol))return;
+  e.preventDefault();let r=p.r,c=p.c;
+  if(k==='ArrowLeft'||(k==='Tab'&&e.shiftKey))c--;
+  if(k==='ArrowRight'||(k==='Tab'&&!e.shiftKey))c++;
+  if(k==='ArrowUp'||(k==='Enter'&&e.shiftKey))r--;
+  if(k==='ArrowDown'||(k==='Enter'&&!e.shiftKey))r++;
+  if(k==='Home')c=0;if(k==='End')c=maxCol;
+  const n={m:p.m,r:Math.max(0,Math.min(maxRow,r)),c:Math.max(0,Math.min(maxCol,c))};
+  const extend=e.shiftKey&&k!=='Tab'&&k!=='Enter'&&selection?.a.m===p.m;
+  selectCells(extend?selection.a:n,n,true);return;
+ }
+ if(k==='Escape'){e.preventDefault();selectCells(p);return;}
+ const code=k==='Delete'||k==='Backspace'?'':k.length===1?gridCode(k):undefined;
+ if(code===undefined)return;
+ e.preventDefault();
+ const targets=selection?.a.m===p.m&&marked.some(b=>same(coords(b),p))?marked.map(coords):[p];
+ gridChange(targets.map(pos=>({pos,code})),code===''?'geleert':'übernommen');
+}
+const gridHost=$('content');
+const targetCell=e=>e.target.closest?.('.sheet-cell');
+gridHost.addEventListener('pointerdown',e=>{
+ const b=targetCell(e);if(!b||e.button!==0)return;
+ gridPointer=e.pointerType;
+ if(gridPointer==='touch')return;
+ e.preventDefault();const p=coords(b);
+ selectCells(e.shiftKey&&selection?.a.m===p.m?selection.a:p,p,true);dragging=true;
+});
+gridHost.addEventListener('pointerover',e=>{
+ const b=targetCell(e);if(!b||!dragging||e.buttons!==1||!selection)return;
+ const p=coords(b);if(p.m===selection.a.m&&!same(p,selection.b))selectCells(selection.a,p,true);
+});
+window.addEventListener('pointerup',()=>{dragging=false;});
+window.addEventListener('pointercancel',()=>{dragging=false;});
+gridHost.addEventListener('click',e=>{
+ const b=targetCell(e);if(!b)return;
+ const p=coords(b),g=grids.get(p.m),d=g.days[p.c];
+ if((gridPointer==='touch'||e.detail===0)&&!d.closed)openEntry(g.rows[p.r].i,d.key);
+});
+gridHost.addEventListener('focusin',e=>{
+ const b=targetCell(e);if(!b)return;
+ const p=coords(b),g=grids.get(p.m),old=g.tab;
+ if(old&&old!==b)old.tabIndex=-1;
+ if(!old)g.rows[0].cells[0].tabIndex=-1;
+ b.tabIndex=0;g.tab=b;
+ if(!same(selection?.b,p))selectCells(p);
+});
+gridHost.addEventListener('keydown',e=>{const b=targetCell(e);if(b)handleGridKey(e,coords(b));});
+gridHost.addEventListener('copy',e=>{
+ const b=targetCell(e);if(!b||!e.clipboardData)return;
+ if(!selection)selectCells(coords(b));
+ e.clipboardData.setData('text/plain',copyGrid());e.preventDefault();
+});
+gridHost.addEventListener('paste',e=>{
+ const b=targetCell(e);if(!b||!e.clipboardData)return;
+ const text=e.clipboardData.getData('text/plain');if(!text||text.length>20000)return;
+ e.preventDefault();gridChange(clipboardGrid(coords(b),text),'eingefügt');
+});
+
 function modernView(list){
  const grid=el('div','','summary');
  for(const {name,i} of list){
   const s=counts(i,period),card=el('article','','card'),top=el('div','','meta'),chips=el('div','','chips');
-  card.append(el('h3',name),el('p',data.p[i].proxy===null?'Keine Stellvertretung zugeordnet':'Stellvertretung: '+names[data.p[i].proxy],'muted'));
+  const person=profile(year)[i];card.append(el('h3',name),el('p',person.proxy===null?'Keine Stellvertretung zugeordnet':'Stellvertretung: '+names[person.proxy],'muted'));
   top.append(el('span','Übertrag: '+fmt.format(s.opening),'pill'),el('span','Resturlaub: '+fmt.format(s.u),'pill'+(s.u<0?' invalid':'')));
   if(s.t!==null)top.append(el('span','T-Zug Rest: '+fmt.format(s.t),'pill'+(s.t<0?' invalid':'')));
   card.append(top);
   const booked=periods[period].days.filter(d=>!d.closed&&data.entries[i][d.key]);
   for(const d of booked)chips.append(dayButton(d,i,true));
   if(!booked.length)chips.append(el('p','Keine Einträge in diesem Monat.','muted'));
-  const p=data.p[i].proxy;
+  const p=person.proxy;
   if(p!==null&&periods[period].days.some(d=>!d.closed&&data.entries[i][d.key]&&data.entries[p][d.key]))card.append(el('p','Einträge überschneiden sich mit der Stellvertretung.','hint'));
   const add=makeButton('+ Eintrag','Eintrag für '+name,()=>openEntry(i));add.classList.add('mini');card.append(chips,add);grid.append(card);
  }
  return grid;
 }
+function jumpTo(m,scroll=true){
+ period=m;$('month').value=m;$('prev').disabled=m===0;$('next').disabled=m===periods.length-1;
+ if(mode==='classic'){if(scroll)$('month-'+m)?.scrollIntoView({block:'start'});}
+ else render();
+}
 function render(){
- const old=$('content').querySelector('.scroll'),left=old?.scrollLeft||0,top=old?.scrollTop||0;
- const list=visible();$('title').textContent=periods[period].label;$('month').value=period;
- $('subtitle').textContent=list.length+' von 21 Personen. '+(mode==='classic'?'Tabelle seitlich wischen, Zelle antippen.':'Einträge je Person antippen oder hinzufügen.');
- $('prev').disabled=period===0;$('next').disabled=period===12;
+ const oldScroll=[...$('content').querySelectorAll('.sheet-scroll')].map(e=>e.scrollLeft);
+ clearSelection();grids.clear();
+ const list=visible();
+ $('title').textContent=mode==='classic'?'Jahresübersicht '+year:periods[period].label;
+ $('month').value=period;
+ $('subtitle').textContent=mode==='classic'?'Zelle anklicken und 1, 0 oder einen Buchstaben tippen. Mit der Maus ziehen oder Umschalt + Pfeile zum Markieren. Strg+C / Strg+V zum Kopieren und Einfügen. Am Handy antippen.':list.length+' von 21 Personen. Einträge antippen oder hinzufügen.';
+ $('prev').disabled=period===0;$('next').disabled=period===periods.length-1;
  $('classic').setAttribute('aria-pressed',mode==='classic');$('modern').setAttribute('aria-pressed',mode==='modern');
- const view=list.length?(mode==='classic'?classicView(list):modernView(list)):el('p','Keine Person gefunden.','muted');
- $('content').replaceChildren(view);if(view.className==='scroll'){view.scrollLeft=left;view.scrollTop=top;}
+ $('yearLinks').hidden=mode!=='classic'||!list.length;
+ $('yearLinks').replaceChildren(...periods.map((p,i)=>makeButton(i===12?'Jan '+(year+1):months[i].slice(0,3),p.label,()=>jumpTo(i))));
+ const view=mode==='classic'?classicView(list):list.length?modernView(list):el('p','Keine Person gefunden.','muted');
+ $('content').replaceChildren(view);
+ [...view.querySelectorAll('.sheet-scroll')].forEach((e,i)=>{e.scrollLeft=oldScroll[i]||0;});
+}
+function yearControls(){
+ $('year').replaceChildren(...[FIRST,...Object.keys(data.years).map(Number).filter(n=>Number.isInteger(n)&&n>FIRST&&n<=LAST).sort((a,b)=>a-b)].map(y=>opt(y,y)));
+ $('year').value=year;
+ const tip=year===LAST?'Ende des Planungshorizonts':(profile(year+1)?'Zu '+(year+1):'Nächstes Jahr planen');
+ $('extend').textContent=tip;$('extend').disabled=year===LAST;
+ $('yearBadge').textContent='Planung · '+year;$('heroSummary').textContent=year<LAST?'Januar bis Dezember '+year+' mit Vorschau auf Januar '+(year+1):'Januar bis Dezember '+year;
+ $('month').replaceChildren(...periods.map((p,i)=>opt(p.label,i)));
+ $('showSchool').checked=showSchool;updateSchoolNote();
+}
+function updateSchoolNote(){
+ $('schoolStatus').hidden=!showSchool;
+ $('schoolStatus').textContent=year<2030?'Blau markiert: offiziell veröffentlichte Schulferien (Niedersachsen).':year===2030?'Bestätigte Schulferien bis 21.08.2030. Spätere Termine sind nicht hinterlegt.':'Für dieses Jahr sind keine bestätigten Schulferien hinterlegt. Feiertage bleiben gesperrt.';
+}
+function changeYear(y){
+ year=y;periods=getPeriods(y);period=0;yearControls();render();$('filtersPanel').scrollIntoView({block:'start'});
+}
+function openCredits(i){
+ $('creditPerson').value=i;loadCredits();$('settings').showModal();
 }
 function openEntry(i=0,key=periods[period].days.find(d=>!d.closed).key){
+ const min=periods[0].days[0].key,max=periods.at(-1).days.at(-1).key;
+ for(const field of [$('from'),$('to')]){field.min=min;field.max=max;}
  $('person').value=i;$('from').value=key;$('to').value=key;
  $('code').value=data.entries[i][key]==='half'?'1':data.entries[i][key]||'1';
  updateEntry();$('entry').showModal();
 }
 function entryChange(i,from,to,c,state=data){
- const dates=daysBetween(from,to),days=dates.map(key=>dateInfo.get(key)).filter(d=>!d.closed);
+ const first=periods[0].days[0].key,last=periods.at(-1).days.at(-1).key;
+ const dates=from<first||to>last?[]:daysBetween(from,to),days=dates.map(dateInfo).filter(d=>!d.closed);
  if(!days.length)return {days,skip:dates.length,error:dates.length?'Der Zeitraum enthält keine buchbaren Werktage.':'Bitte einen gültigen Zeitraum innerhalb des Kalenders wählen.'};
- if(c==='T'&&days.some(d=>d.key.startsWith('2026'))&&state.p[i].tz<=0)return {days,skip:dates.length-days.length,error:'Für 2026 ist kein T-Zug genehmigt.'};
+ if(c==='T'&&days.some(d=>{const p=profile(+d.key.slice(0,4),state)?.[i];return p&&p.tz<=0;}))return {days,skip:dates.length-days.length,error:'Für dieses Jahr ist kein T-Zug genehmigt.'};
  if(!Object.hasOwn(codes,c)&&c!=='clear')return {days,skip:dates.length-days.length,error:'Bitte eine Eintragsart wählen.'};
  return {days,skip:dates.length-days.length,error:''};
 }
@@ -224,30 +487,44 @@ for(const id of ['from','to','person','code'])$(id).addEventListener('input',()=
  updateEntry();
 });
 function loadCredits(){
- const i=+$('creditPerson').value,p=data.p[i];$('annual').value=p.annual;$('carry').value=p.carry;$('tz').value=p.tz;
+ const i=+$('creditPerson').value,p=profile(year)[i];$('creditTitle').textContent='Jahresansprüche '+year;
+ $('annual').value=p.annual;$('carry').value=p.carry??'';$('carry').required=year===FIRST;$('carryAuto').hidden=year===FIRST;$('tz').value=p.tz;
  $('proxy').replaceChildren(opt('Keine Zuordnung',''),...names.flatMap((n,j)=>j===i?[]:[opt(n,j)]));$('proxy').value=p.proxy??'';
 }
 $('creditPerson').addEventListener('change',loadCredits);
 $('settingsForm').addEventListener('submit',e=>{
  e.preventDefault();const i=+$('creditPerson').value;
- data.p[i]={annual:+$('annual').value,carry:+$('carry').value,tz:+$('tz').value,proxy:$('proxy').value===''?null:+$('proxy').value};
+ profile(year)[i]={annual:+$('annual').value,carry:$('carry').value===''&&year>FIRST?null:+$('carry').value,tz:+$('tz').value,proxy:$('proxy').value===''?null:+$('proxy').value};
  $('settings').close();save('Jahresansprüche aktualisiert.');render();
 });
-periods.forEach((p,i)=>$('month').add(opt(p.label,i)));
+yearControls();
 names.forEach((n,i)=>{$('person').add(opt(n,i));$('creditPerson').add(opt(n,i));});
 for(const c of codeOrder){
  const item=el('span');item.append(badge(c),document.createTextNode(codes[c]));$('codes').append(item);
  if(c!=='half')$('code').add(opt(displayCode(c)+' · '+codes[c],c));
 }
 $('code').add(opt('Einträge löschen','clear'));
-$('month').addEventListener('change',()=>{period=+$('month').value;if($('content').firstChild)$('content').firstChild.scrollLeft=0;render();});
-$('prev').addEventListener('click',()=>{if(period>0){period--;if($('content').firstChild)$('content').firstChild.scrollLeft=0;render();}});
-$('next').addEventListener('click',()=>{if(period<12){period++;if($('content').firstChild)$('content').firstChild.scrollLeft=0;render();}});
-$('classic').addEventListener('click',()=>{mode='classic';render();});
-$('modern').addEventListener('click',()=>{mode='modern';render();});
+$('month').addEventListener('change',()=>jumpTo(+$('month').value));
+$('prev').addEventListener('click',()=>{if(period>0)jumpTo(period-1);});
+$('next').addEventListener('click',()=>{if(period<periods.length-1)jumpTo(period+1);});
+$('classic').addEventListener('click',()=>{if(mode!=='classic'){mode='classic';render();}});
+$('modern').addEventListener('click',()=>{if(mode!=='modern'){mode='modern';render();}});
+$('year').addEventListener('change',()=>changeYear(+$('year').value));
+$('extend').addEventListener('click',()=>{
+ if(year>=LAST)return;
+ if(!profile(year+1)){
+  data.years[year+1]=profile(year).map(p=>({annual:p.annual,carry:null,tz:0,proxy:p.proxy}));
+  save((year+1)+' angelegt. T-Zug beginnt bei 0 und kann pro Person freigegeben werden.');
+ }
+ changeYear(year+1);
+});
+$('showSchool').addEventListener('change',()=>{
+ showSchool=$('showSchool').checked;try{localStorage.setItem('absence-school',showSchool?'1':'0');}catch{}
+ updateSchoolNote();render();
+});
 $('query').addEventListener('input',render);
 $('new').addEventListener('click',()=>openEntry(visible()[0]?.i??0));
-$('credits').addEventListener('click',()=>{$('creditPerson').value=visible()[0]?.i??0;loadCredits();$('settings').showModal();});
+$('credits').addEventListener('click',()=>openCredits(visible()[0]?.i??0));
 $('cancelEntry').addEventListener('click',()=>$('entry').close());
 $('cancelSettings').addEventListener('click',()=>$('settings').close());
 render();
