@@ -25,6 +25,22 @@ dialog{border:1px solid var(--line);padding:18px;border-radius:15px;width:min(95
 #filtersPanel{scroll-margin-top:12px}.month-sheet{scroll-margin-top:15px;margin-top:24px}.month-sheet:first-child{margin-top:0}.month-sheet h3{font-size:1.04rem;background:#dcece3;border:1px solid #bacfc4;border-bottom:0;border-radius:8px 8px 0 0;padding:6px 9px}.claims-sheet h3{background:#e2ece9}.sheet-scroll{max-height:none;overflow-x:auto;border-radius:0 0 8px 8px;overscroll-behavior-x:contain}.sheet-scroll table{font-variant-numeric:tabular-nums;width:max-content;min-width:100%;font-size:.79rem}.sheet-scroll :is(th,td){min-width:27px;padding:0 2px}.sheet-scroll thead th{padding:3px 2px}.sheet-scroll :is(th,td):first-child{min-width:123px;max-width:146px;padding-inline:5px}.sheet-scroll tbody th{font-weight:550}.sheet-scroll tr:nth-child(even) th:first-child{background:#f6faf8}.sheet-scroll .balance{min-width:60px;padding-inline:5px}.sheet-scroll td.closed{background:#e9edeb}.sheet-scroll .sheet-cell{width:100%;min-height:28px;height:28px;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;user-select:none;touch-action:pan-x pan-y}.sheet-scroll .sheet-cell:empty::after{content:none}.sheet-scroll .sheet-cell:hover{box-shadow:inset 0 0 0 1px #81b3a0}.sheet-scroll .sheet-cell.selected{background:#d0f0e2;box-shadow:inset 0 0 0 1px #6aa68f}.sheet-scroll .sheet-cell:focus{outline:2px solid #186852;outline-offset:-2px;box-shadow:none}.sheet-scroll .sheet-cell[aria-disabled=true]{cursor:default}.sheet-scroll .sheet-cell[data-code]:not([data-code=""]){font-weight:750;color:#164e3e}.sheet-scroll .sheet-cell[data-code="T"]{color:#254994}.sheet-scroll .sheet-cell[data-code="D"]{color:#54347b}.sheet-scroll .sheet-cell[data-code="0"]{color:#664411}.sheet-scroll .sheet-cell.selected[data-code]:not([data-code=""]){background:#d0f0e2}.sheet-scroll .credit-link{background:none;border:0;min-height:26px;padding:0;text-align:left;font-size:inherit}.sheet-scroll .credit-link:hover{text-decoration:underline}
 .year-links{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 16px}.year-links button{font-size:.77rem;min-height:33px;padding:3px 8px}.back-links{margin:8px 0 0;font-size:.81rem}.back-links a{color:var(--green)}
 @media(max-width:500px){.sheet-scroll .sheet-cell{min-height:36px;height:36px}.sheet-scroll :is(th,td){min-width:35px}.nav{justify-content:flex-start}.nav select{flex:0 1 auto}.year-links button{min-height:38px}}
+
+/* Desktop: distribute calendar days across the space left by the name and balance columns. */
+.sheet-scroll .month-table{table-layout:fixed;width:100%;min-width:730px}
+.sheet-scroll .month-table :is(th,td){min-width:0;max-width:none;white-space:normal}
+.month-table col.person-column{width:clamp(110px,12vw,142px)}
+.month-table col.balance-column{width:clamp(61px,7vw,87px)}
+.month-table thead th.balance{line-height:1.15;overflow-wrap:anywhere}
+.month-table tbody th:first-child{overflow-wrap:anywhere}
+.sheet-scroll .month-table :is(th,td):first-child{min-width:0;max-width:none}
+@media(max-width:500px){.sheet-scroll .month-table{min-width:1075px}}
+#cellPicker{position:fixed;inset:auto;margin:0;width:min(240px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:5px;border:1px solid #aac3b8;border-radius:9px;box-shadow:0 10px 24px #172e2b30}
+#cellPicker::backdrop{background:transparent}
+#cellChoices{display:grid;gap:2px}
+#cellChoices button{display:flex;align-items:center;gap:7px;min-height:29px;padding:3px 6px;border:0;text-align:left;font-size:.81rem}
+#cellChoices button:hover,#cellChoices button[aria-current=true]{background:#e2f1e9}
+#cellChoices button:focus-visible{outline-offset:-2px}
 </style>
 </head>
 <body><main>
@@ -45,6 +61,7 @@ dialog{border:1px solid var(--line);padding:18px;border-radius:15px;width:min(95
 <section class="panel" aria-labelledby="title"><h2 id="title"></h2><p id="subtitle" class="muted gridTip"></p><nav class="year-links" id="yearLinks" aria-label="Zu einem Monat springen"></nav><div id="content"></div></section>
 <footer>Kalender Niedersachsen: <a href="https://www.mi.niedersachsen.de/themen/allgemeine_angelegenheiten_inneren/feiertagsrecht/feiertagsrecht-60368.html">Feiertage</a> · <a href="https://www.mk.niedersachsen.de/download/98088">Amtliche Schulferientermine</a> · Feiertage bis 2056 nach heutigem Stand</footer>
 </main>
+<dialog id="cellPicker" aria-label="Abwesenheit auswählen"><div id="cellChoices"></div></dialog>
 <dialog id="entry"><form id="entryForm">
 <h2 id="entryTitle">Abwesenheit bearbeiten</h2>
 <label><span>Person</span><select id="person" required></select></label>
@@ -235,7 +252,12 @@ function classicView(list){
  for(const [m,p] of periods.entries()){
   const block=el('section','','month-sheet');block.id='month-'+m;
   block.append(el('h3',p.label));
-  const outer=el('div','','scroll sheet-scroll'),tab=el('table'),head=el('thead'),row=el('tr'),body=el('tbody');
+  const outer=el('div','','scroll sheet-scroll'),tab=el('table','','month-table'),head=el('thead'),row=el('tr'),body=el('tbody');
+  const cols=el('colgroup');
+  cols.append(el('col','','person-column'),el('col','','balance-column'));
+  for(const _ of p.days)cols.append(el('col'));
+  cols.append(el('col','','balance-column'));
+  if(m<12)cols.append(el('col','','balance-column'));
   outer.setAttribute('aria-label',p.label+', Kalendertabelle, seitlich wischbar');
   const g={rows:[],days:p.days};grids.set(m,g);
   const th=(txt,cls='')=>{const h=el('th',txt,cls);h.scope='col';row.append(h);return h;};
@@ -245,7 +267,7 @@ function classicView(list){
    n.append(el('small',wd[d.day]+(d.isHalf&&!d.closed?' ½':'')));n.title=d.holiday||(showSchool&&d.fer?'Schulferien':d.short);
   }
   th('Resturlaub','balance');if(m<12)th('T-Zug Rest','balance');
-  head.append(row);tab.append(head,body);outer.append(tab);block.append(outer);yearList.append(block);
+  head.append(row);tab.append(cols,head,body);outer.append(tab);block.append(outer);yearList.append(block);
   for(const [r,{name,i}] of list.entries()){
    const tr=el('tr'),nm=el('th',name),cells=[];nm.scope='row';tr.append(nm);
    const num=()=>{const td=el('td','','num balance');tr.append(td);return td;};
@@ -379,6 +401,47 @@ gridHost.addEventListener('click',e=>{
  const p=coords(b),g=grids.get(p.m),d=g.days[p.c];
  if((gridPointer==='touch'||e.detail===0)&&!d.closed)openEntry(g.rows[p.r].i,d.key);
 });
+const cellPicker=$('cellPicker'),cellChoices=$('cellChoices');
+let pickerCell=null;
+function openCellPicker(b,p){
+ const g=grids.get(p.m),row=g?.rows[p.r],d=g?.days[p.c];
+ if(!row||!d||d.closed||cellPicker.open)return;
+ selectCells(p,p,true);pickerCell=b;
+ const current=normalize(d,data.entries[row.i][d.key]);
+ const options=codeOrder.filter(c=>(d.isHalf?c!=='1':c!=='half')&&allowed(row.i,d,c));
+ let highlighted=null;
+ cellChoices.replaceChildren();
+ for(const c of [...options,'']){
+  const label=c?codes[c]:'Eintrag löschen';
+  const option=makeButton(c?'':label,c?displayCode(c)+' · '+label:label,()=>{
+   gridChange([{pos:p,code:c==='half'?'1':c}],c?'übernommen':'geleert');
+   cellPicker.close();
+  });
+  if(c)option.append(badge(c),el('span',label));
+  if((current||'')===c){option.setAttribute('aria-current','true');if(c)highlighted=option;}
+  cellChoices.append(option);
+ }
+ const anchor=b.getBoundingClientRect();
+ cellPicker.showModal();
+ const {width,height}=cellPicker.getBoundingClientRect();
+ const left=Math.max(8,Math.min(anchor.left,window.innerWidth-width-8));
+ const top=anchor.bottom+height+8<=window.innerHeight?anchor.bottom+3:Math.max(8,anchor.top-height-3);
+ cellPicker.style.left=left+'px';cellPicker.style.top=top+'px';
+ (highlighted??cellChoices.firstChild)?.focus();
+}
+cellPicker.addEventListener('click',e=>{if(e.target===cellPicker)cellPicker.close();});
+cellPicker.addEventListener('close',()=>{pickerCell?.focus({preventScroll:true});pickerCell=null;});
+cellPicker.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ const choices=Array.from(cellChoices.children),i=choices.indexOf(document.activeElement);
+ if(i<0)return;
+ e.preventDefault();choices[(i+(e.key==='ArrowDown'?1:choices.length-1))%choices.length].focus();
+});
+gridHost.addEventListener('dblclick',e=>{
+ const b=targetCell(e);
+ if(!b||e.button!==0||gridPointer==='touch')return;
+ e.preventDefault();openCellPicker(b,coords(b));
+});
 gridHost.addEventListener('focusin',e=>{
  const b=targetCell(e);if(!b)return;
  const p=coords(b),g=grids.get(p.m),old=g.tab;
@@ -427,7 +490,7 @@ function render(){
  const list=visible();
  $('title').textContent=mode==='classic'?'Jahresübersicht '+year:periods[period].label;
  $('month').value=period;
- $('subtitle').textContent=mode==='classic'?'Zelle anklicken und 1, 0 oder einen Buchstaben tippen. Mit der Maus ziehen oder Umschalt + Pfeile zum Markieren. Strg+C / Strg+V zum Kopieren und Einfügen. Am Handy antippen.':list.length+' von 21 Personen. Einträge antippen oder hinzufügen.';
+ $('subtitle').textContent=mode==='classic'?'Zelle anklicken und 1, 0 oder ein Kürzel tippen. Doppelklick zeigt die Auswahl. Mit der Maus ziehen oder Umschalt + Pfeile zum Markieren. Strg+C / Strg+V zum Kopieren und Einfügen. Am Handy antippen.':list.length+' von 21 Personen. Einträge antippen oder hinzufügen.';
  $('prev').disabled=period===0;$('next').disabled=period===periods.length-1;
  $('classic').setAttribute('aria-pressed',mode==='classic');$('modern').setAttribute('aria-pressed',mode==='modern');
  $('yearLinks').hidden=mode!=='classic'||!list.length;
