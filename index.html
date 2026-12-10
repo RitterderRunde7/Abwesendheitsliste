@@ -11,15 +11,14 @@
 <style>
 :root{--ink:#172e2b;--muted:#4e6561;--bg:#edf3f0;--paper:#fff;--line:#d5e0dc;--green:#145b4c;--soft:#dfefe8;--blue:#245ba6;--alert:#a33333;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #006ece;outline-offset:2px}h1,h2,h3,p{margin:0}main{max-width:1260px;margin:auto;padding:20px clamp(13px,3vw,34px) 36px}.hero{background:#153f35;color:#fff;border-radius:22px;padding:clamp(18px,4vw,36px);display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#bce5d2}.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.13;margin:6px 0}.hero p:last-child{color:#d8ece3}.hero b{font-size:.8rem;border:1px solid #85b3a5;padding:6px 10px;border-radius:20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:clamp(12px,2vw,20px)}
-.toolbar,.nav,.actions,.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between}.toggle{display:flex;gap:4px;padding:3px;background:var(--bg);border-radius:12px}
+.nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 button,input,select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;min-height:42px}
-.toggle button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:white;font-weight:700}
+.primary{background:var(--green);border-color:var(--green);color:white;font-weight:700}
 .nav button{min-width:42px}.nav select{min-width:145px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.filters label{flex:1;min-width:140px}.filters input{width:100%}.filters label span,dialog label span{display:block;color:var(--muted);font-size:.83rem}.muted{color:var(--muted);font-size:.88rem}.note{margin-top:10px}.banner{font-size:.86rem;color:var(--muted);margin:10px 0 0}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:10px}.legend>span{display:inline-flex;gap:5px;align-items:center;font-size:.86rem}details>summary{cursor:pointer;font-weight:720}
-.token{display:inline-grid;place-items:center;min-width:27px;border-radius:6px;padding:2px 4px;background:var(--soft);color:var(--ink);font-weight:770;font-size:.83rem}.c1,.chalf{background:#c9ebda;color:#174e3c}.cT{background:#dde7ff;color:#254994}.c0{background:#ffedc8;color:#654914}.cD,.cW{background:#eee7fa;color:#54347b}.cS,.cB,.cE,.cK,.cx{background:#e2eef0;color:#315b62}.fer{color:var(--blue)}.halfKey{color:#77470b}.closed{background:#edf0ef;color:#536460}.invalid{color:var(--alert);font-weight:800}
+.token{display:inline-grid;place-items:center;min-width:27px;border-radius:6px;padding:2px 4px;background:var(--soft);color:var(--ink);font-weight:770;font-size:.83rem}.c1,.chalf{background:#c9ebda;color:#174e3c}.cT{background:#dde7ff;color:#254994}.c0{background:#ffedc8;color:#654914}.cD,.cW{background:#eee7fa;color:#54347b}.cS,.cB,.cE,.cK,.cx{background:#e2eef0;color:#315b62}.halfKey{color:#77470b}.closed{background:#edf0ef;color:#536460}.invalid{color:var(--alert);font-weight:800}
 .scroll{overflow:auto;max-height:70vh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px}.scroll table{width:100%;border-collapse:separate;border-spacing:0;font-size:.86rem}.scroll :is(th,td){min-width:43px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:4px;text-align:center;white-space:nowrap}.scroll thead th{position:sticky;top:0;background:#f4f8f6;z-index:2}.scroll thead th.closed{background:#e7edeb}.scroll :is(th,td):first-child{position:sticky;left:0;background:white;z-index:1;min-width:136px;max-width:155px;text-align:left;white-space:normal;padding-inline:8px;box-shadow:2px 0 0 #d9e3df}.scroll thead th:first-child{z-index:3;background:#f4f8f6}.scroll small{display:block;font-size:.72rem}.scroll td button{inline-size:100%;min-height:35px;padding:3px 4px;font-size:.82rem}.scroll td button:empty::after{content:"·";color:#617772}.scroll td button.locked{background:#edf0ef;border-color:transparent}.scroll .num{font-variant-numeric:tabular-nums;padding-inline:8px}.gridTip{margin:5px 0 8px}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:12px;padding:12px}.card h3{font-size:1.06rem}.card head{display:block}.card .meta{gap:7px;margin:9px 0}.pill{background:#edf4f0;border-radius:7px;padding:4px 7px;font-size:.82rem}.chips{display:flex;gap:5px;flex-wrap:wrap;max-height:135px;overflow:auto}.chips button{font-size:.82rem;min-height:36px;padding:4px 7px}.card .mini{margin-top:9px;font-size:.81rem;min-height:36px}.card .hint{color:#735124;font-size:.8rem;margin-top:4px}
 dialog{border:1px solid var(--line);padding:18px;border-radius:15px;width:min(95vw,440px);max-height:92vh;color:var(--ink);background:white}dialog::backdrop{background:#172d2a90}dialog form{display:grid;gap:11px}dialog input,dialog select{width:100%;min-width:0}dialog h2{line-height:1.25}dialog .actions{justify-content:flex-end}dialog .dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}#status{min-height:1.4em;font-size:.85rem;color:var(--muted);margin:7px 0 0}#title{font-size:1.18rem}footer{margin-top:13px;font-size:.78rem;color:var(--muted)}footer a{color:var(--blue)}[hidden]{display:none!important}
-@media(max-width:500px){.hero b{align-self:start}.toolbar,.toggle,.nav{width:100%}.toggle button,.nav select{flex:1}.card .chips button{min-height:42px}main{padding-top:10px}}
+@media(max-width:500px){.hero b{align-self:start}.nav{width:100%}main{padding-top:10px}}
 
 .nav select{min-width:120px}.nav #year{min-width:82px}.nav #extend{font-size:.84rem}.school-control{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:3px 8px;color:var(--ink);font-size:.89rem}.school-control input{width:18px;height:18px;min-height:0;accent-color:var(--green)}
 #filtersPanel{scroll-margin-top:12px}.month-sheet{scroll-margin-top:15px;margin-top:24px}.month-sheet:first-child{margin-top:0}.month-sheet h3{font-size:1.04rem;background:#dcece3;border:1px solid #bacfc4;border-bottom:0;border-radius:8px 8px 0 0;padding:6px 9px}.claims-sheet h3{background:#e2ece9}.sheet-scroll{max-height:none;overflow-x:auto;border-radius:0 0 8px 8px;overscroll-behavior-x:contain}.sheet-scroll table{font-variant-numeric:tabular-nums;width:max-content;min-width:100%;font-size:.79rem}.sheet-scroll :is(th,td){min-width:27px;padding:0 2px}.sheet-scroll thead th{padding:3px 2px}.sheet-scroll :is(th,td):first-child{min-width:123px;max-width:146px;padding-inline:5px}.sheet-scroll tbody th{font-weight:550}.sheet-scroll tr:nth-child(even) th:first-child{background:#f6faf8}.sheet-scroll .balance{min-width:60px;padding-inline:5px}.sheet-scroll td.closed{background:#e9edeb}.sheet-scroll .sheet-cell{width:100%;min-height:28px;height:28px;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;user-select:none;touch-action:pan-x pan-y}.sheet-scroll .sheet-cell:empty::after{content:none}.sheet-scroll .sheet-cell:hover{box-shadow:inset 0 0 0 1px #81b3a0}.sheet-scroll .sheet-cell.selected{background:#d0f0e2;box-shadow:inset 0 0 0 1px #6aa68f}.sheet-scroll .sheet-cell:focus{outline:2px solid #186852;outline-offset:-2px;box-shadow:none}.sheet-scroll .sheet-cell[aria-disabled=true]{cursor:default}.sheet-scroll .sheet-cell[data-code]:not([data-code=""]){font-weight:750;color:#164e3e}.sheet-scroll .sheet-cell[data-code="T"]{color:#254994}.sheet-scroll .sheet-cell[data-code="D"]{color:#54347b}.sheet-scroll .sheet-cell[data-code="0"]{color:#664411}.sheet-scroll .sheet-cell.selected[data-code]:not([data-code=""]){background:#d0f0e2}.sheet-scroll .credit-link{background:none;border:0;min-height:26px;padding:0;text-align:left;font-size:inherit}.sheet-scroll .credit-link:hover{text-decoration:underline}
@@ -45,17 +44,14 @@ dialog{border:1px solid var(--line);padding:18px;border-radius:15px;width:min(95
 </head>
 <body><main>
 <header class="hero"><div><p class="eyebrow" id="yearBadge">Planung · 2026</p><h1>Abwesendheitsliste</h1><p id="heroSummary">Jahresübersicht mit Vorschau auf den nächsten Januar</p></div><b>Demo · 21 fiktive Personen</b></header>
-<section class="panel" id="filtersPanel" aria-label="Ansicht wechseln">
-<div class="toolbar">
-<div class="toggle" aria-label="Darstellung"><button type="button" id="classic" aria-pressed="true">Jahresliste</button><button type="button" id="modern" aria-pressed="false">Mobilansicht</button></div>
+<section class="panel" id="filtersPanel" aria-label="Kalender und Filter">
 <div class="nav" aria-label="Jahres- und Monatsauswahl"><select id="year" aria-label="Jahr"></select><button type="button" id="extend">Nächstes Jahr planen</button><button type="button" id="prev" aria-label="Vorheriger Monat">‹</button><select id="month" aria-label="Monat"></select><button type="button" id="next" aria-label="Nächster Monat">›</button></div>
-</div>
 <div class="filters"><label><span>Person suchen</span><input id="query" type="search" placeholder="Name eingeben" autocomplete="off"></label><button class="primary" type="button" id="new" style="align-self:end">+ Eintrag</button><button type="button" id="credits" style="align-self:end">Jahresansprüche</button><label class="school-control" style="flex:none;align-self:end"><input id="showSchool" type="checkbox">Schulferien anzeigen</label></div>
 <p id="schoolStatus" class="muted note" hidden></p><p class="banner">Die Demo speichert Änderungen nur in diesem Browser. Keine echten Personal- oder Abwesenheitsdaten eingeben.</p>
 <p id="status" role="status"></p>
 </section>
 <section class="panel" aria-label="Legende"><details id="legend"><summary>Legende und Regeln</summary><div id="codes" class="legend"></div>
-<p class="muted note">Grau: Wochenende oder gesetzlicher Feiertag, nicht buchbar. Schulferien sind auf Wunsch blau markiert, aber ganz normal buchbar. Urlaub am 24. und 31.12. kostet an Werktagen ½ Tag. T-Zug hat ein eigenes Konto; die übrigen Kürzel belasten keines der beiden Konten.</p>
+<p class="muted note">Grau: Wochenende oder gesetzlicher Feiertag, nicht buchbar. Schulferien sind auf Wunsch hellblau hinterlegt, aber ganz normal buchbar. Urlaub am 24. und 31.12. kostet an Werktagen ½ Tag. T-Zug hat ein eigenes Konto; die übrigen Kürzel belasten keines der beiden Konten.</p>
 <p class="muted note">Stimmt eure Urlaubsplanung mit eurer Stellvertretung ab. Die Januar-Vorschau rechnet nur mit dem Urlaubsübertrag aus Dezember, nicht mit einem neuen Jahresanspruch.</p>
 </details></section>
 <section class="panel" aria-labelledby="title"><h2 id="title"></h2><p id="subtitle" class="muted gridTip"></p><nav class="year-links" id="yearLinks" aria-label="Zu einem Monat springen"></nav><div id="content"></div></section>
@@ -169,7 +165,7 @@ function loadDemo(){
  }catch{}
  return newDemo();
 }
-let data=loadDemo(),year=FIRST,periods=getPeriods(FIRST),period=0,mode='classic',showSchool=false;
+let data=loadDemo(),year=FIRST,periods=getPeriods(FIRST),period=0,showSchool=false;
 try{showSchool=localStorage.getItem('absence-school')==='1';}catch{}
 const profile=(y,s=data)=>y===FIRST?s.p:s.years[y];
 const $=id=>document.getElementById(id);
@@ -212,16 +208,6 @@ function allowed(i,d,code){
 function visible(){const q=$('query').value.trim().toLocaleLowerCase('de');return names.map((name,i)=>({name,i})).filter(({name})=>name.toLocaleLowerCase('de').includes(q));}
 function badge(c){return el('b',displayCode(c),'token c'+c);}
 function makeButton(text,label,action){const b=el('button',text);b.type='button';b.setAttribute('aria-label',label);b.addEventListener('click',action);return b;}
-function dayButton(d,i,compact=false){
- const c=normalize(d,data.entries[i][d.key]);
- const reason=d.holiday||(d.closed?'Wochenende':'');
- const label=names[i]+', '+d.short+' '+d.key.slice(0,4)+': '+(reason||(c?codes[c]:'kein Eintrag'));
- const b=makeButton(compact?d.key.slice(8)+'.':'',label,()=>openEntry(i,d.key));
- if(c&&!d.closed){if(compact)b.append(' ');b.append(badge(c));}
- b.disabled=d.closed;if(d.closed)b.classList.add('locked');
- b.title=label+(showSchool&&d.fer?' · Schulferien':'');if(showSchool&&d.fer)b.classList.add('fer');
- return b;
-}
 const grids=new Map();
 let selection=null,marked=[],dragging=false,gridPointer='';
 function coords(button){return {m:+button.dataset.m,r:+button.dataset.r,c:+button.dataset.c};}
@@ -263,7 +249,7 @@ function classicView(list){
   const th=(txt,cls='')=>{const h=el('th',txt,cls);h.scope='col';row.append(h);return h;};
   th('Person');th('Übertrag','balance');
   for(const d of p.days){
-   const n=th(d.key.slice(8),(d.closed?'closed ':'')+(showSchool&&d.fer?'fer ':'')+(d.isHalf?'halfKey':''));
+   const n=th(d.key.slice(8),(d.closed?'closed ':'')+(d.isHalf?'halfKey':''));
    n.append(el('small',wd[d.day]+(d.isHalf&&!d.closed?' ½':'')));n.title=d.holiday||(showSchool&&d.fer?'Schulferien':d.short);
   }
   th('Resturlaub','balance');if(m<12)th('T-Zug Rest','balance');
@@ -273,7 +259,7 @@ function classicView(list){
    const num=()=>{const td=el('td','','num balance');tr.append(td);return td;};
    const opening=num();
    for(const [c,d] of p.days.entries()){
-    const td=el('td','',d.closed?'closed':'');
+    const td=el('td','',d.closed?'closed':showSchool&&d.fer?'school-day':'');
     const b=el('button','','sheet-cell');b.type='button';b.tabIndex=(r===0&&c===0)?0:-1;
     b.dataset.m=m;b.dataset.r=r;b.dataset.c=c;
     if(d.closed)b.setAttribute('aria-disabled','true');
@@ -462,40 +448,21 @@ gridHost.addEventListener('paste',e=>{
  e.preventDefault();gridChange(clipboardGrid(coords(b),text),'eingefügt');
 });
 
-function modernView(list){
- const grid=el('div','','summary');
- for(const {name,i} of list){
-  const s=counts(i,period),card=el('article','','card'),top=el('div','','meta'),chips=el('div','','chips');
-  const person=profile(year)[i];card.append(el('h3',name),el('p',person.proxy===null?'Keine Stellvertretung zugeordnet':'Stellvertretung: '+names[person.proxy],'muted'));
-  top.append(el('span','Übertrag: '+fmt.format(s.opening),'pill'),el('span','Resturlaub: '+fmt.format(s.u),'pill'+(s.u<0?' invalid':'')));
-  if(s.t!==null)top.append(el('span','T-Zug Rest: '+fmt.format(s.t),'pill'+(s.t<0?' invalid':'')));
-  card.append(top);
-  const booked=periods[period].days.filter(d=>!d.closed&&data.entries[i][d.key]);
-  for(const d of booked)chips.append(dayButton(d,i,true));
-  if(!booked.length)chips.append(el('p','Keine Einträge in diesem Monat.','muted'));
-  const p=person.proxy;
-  if(p!==null&&periods[period].days.some(d=>!d.closed&&data.entries[i][d.key]&&data.entries[p][d.key]))card.append(el('p','Einträge überschneiden sich mit der Stellvertretung.','hint'));
-  const add=makeButton('+ Eintrag','Eintrag für '+name,()=>openEntry(i));add.classList.add('mini');card.append(chips,add);grid.append(card);
- }
- return grid;
-}
 function jumpTo(m,scroll=true){
  period=m;$('month').value=m;$('prev').disabled=m===0;$('next').disabled=m===periods.length-1;
- if(mode==='classic'){if(scroll)$('month-'+m)?.scrollIntoView({block:'start'});}
- else render();
+ if(scroll)$('month-'+m)?.scrollIntoView({block:'start'});
 }
 function render(){
  const oldScroll=[...$('content').querySelectorAll('.sheet-scroll')].map(e=>e.scrollLeft);
  clearSelection();grids.clear();
  const list=visible();
- $('title').textContent=mode==='classic'?'Jahresübersicht '+year:periods[period].label;
+ $('title').textContent='Jahresübersicht '+year;
  $('month').value=period;
- $('subtitle').textContent=mode==='classic'?'Zelle anklicken und 1, 0 oder ein Kürzel tippen. Doppelklick zeigt die Auswahl. Mit der Maus ziehen oder Umschalt + Pfeile zum Markieren. Strg+C / Strg+V zum Kopieren und Einfügen. Am Handy antippen.':list.length+' von 21 Personen. Einträge antippen oder hinzufügen.';
+ $('subtitle').textContent='Zelle anklicken und 1, 0 oder ein Kürzel tippen. Doppelklick zeigt die Auswahl. Mit der Maus ziehen oder Umschalt + Pfeile zum Markieren. Strg+C / Strg+V zum Kopieren und Einfügen. Am Handy antippen.';
  $('prev').disabled=period===0;$('next').disabled=period===periods.length-1;
- $('classic').setAttribute('aria-pressed',mode==='classic');$('modern').setAttribute('aria-pressed',mode==='modern');
- $('yearLinks').hidden=mode!=='classic'||!list.length;
+ $('yearLinks').hidden=!list.length;
  $('yearLinks').replaceChildren(...periods.map((p,i)=>makeButton(i===12?'Jan '+(year+1):months[i].slice(0,3),p.label,()=>jumpTo(i))));
- const view=mode==='classic'?classicView(list):list.length?modernView(list):el('p','Keine Person gefunden.','muted');
+ const view=classicView(list);
  $('content').replaceChildren(view);
  [...view.querySelectorAll('.sheet-scroll')].forEach((e,i)=>{e.scrollLeft=oldScroll[i]||0;});
 }
@@ -510,7 +477,7 @@ function yearControls(){
 }
 function updateSchoolNote(){
  $('schoolStatus').hidden=!showSchool;
- $('schoolStatus').textContent=year<2030?'Blau markiert: offiziell veröffentlichte Schulferien (Niedersachsen).':year===2030?'Bestätigte Schulferien bis 21.08.2030. Spätere Termine sind nicht hinterlegt.':'Für dieses Jahr sind keine bestätigten Schulferien hinterlegt. Feiertage bleiben gesperrt.';
+ $('schoolStatus').textContent=year<2030?'Hellblau hinterlegte Felder: offiziell veröffentlichte Schulferien (Niedersachsen).':year===2030?'Bestätigte Schulferien bis 21.08.2030. Spätere Termine sind nicht hinterlegt.':'Für dieses Jahr sind keine bestätigten Schulferien hinterlegt. Feiertage bleiben gesperrt.';
 }
 function changeYear(y){
  year=y;periods=getPeriods(y);period=0;yearControls();render();$('filtersPanel').scrollIntoView({block:'start'});
@@ -570,8 +537,6 @@ $('code').add(opt('Einträge löschen','clear'));
 $('month').addEventListener('change',()=>jumpTo(+$('month').value));
 $('prev').addEventListener('click',()=>{if(period>0)jumpTo(period-1);});
 $('next').addEventListener('click',()=>{if(period<periods.length-1)jumpTo(period+1);});
-$('classic').addEventListener('click',()=>{if(mode!=='classic'){mode='classic';render();}});
-$('modern').addEventListener('click',()=>{if(mode!=='modern'){mode='modern';render();}});
 $('year').addEventListener('change',()=>changeYear(+$('year').value));
 $('extend').addEventListener('click',()=>{
  if(year>=LAST)return;
